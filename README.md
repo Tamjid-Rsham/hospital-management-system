@@ -1,82 +1,84 @@
 # Hospital Management System
 
-A desktop-based Hospital Management System built with **Java** and **JavaFX**. The application organizes common hospital workflows through a graphical interface and separates user-interface code from core models, services, and data-storage components.
+A desktop application for managing common hospital activities. It is built with Java and JavaFX and uses a graphical user interface.
 
 ## Features
 
-- Patient and doctor management
-- Appointment management and appointment status
-- Billing support
+- Patient management
+- Doctor management
+- Appointment management and status tracking
+- Billing
 - Dashboard and hospital news view
 - Input validation and custom exception handling
-- Repository and file-based data persistence
+- File-based data storage
 
-## Technology
+## Technologies
 
-- Java (JDK 17 or newer recommended)
-- JavaFX (`javafx.controls`)
-- File-based persistence
+- Java 17
+- JavaFX 17.0.12
+- Bash (for the Linux run script)
 
-## Project structure
+## Project Structure
 
 ```text
-src/
-└── hms/
-    ├── Main.java
-    ├── model/       # Patient, Doctor, Appointment, Bill, Department, etc.
-    ├── gui/         # JavaFX screens and UI utilities
-    ├── service/     # Hospital service logic
-    ├── data/        # Repository and file storage
-    ├── crawler/     # Health-news crawler and news model
-    ├── exception/   # Application-specific exception
-    └── util/        # Validation helpers
+hospital-management-system/
+├── HospitalManagementSystem/
+│   ├── src/
+│   │   └── hms/
+│   │       ├── Main.java
+│   │       ├── model/
+│   │       ├── gui/
+│   │       ├── service/
+│   │       ├── data/
+│   │       ├── crawler/
+│   │       ├── exception/
+│   │       └── util/
+│   ├── run.sh
+│   └── README.md
+├── docs/
+│   └── screenshots/
+├── .gitignore
+└── README.md
 ```
-
-## Requirements
-
-1. Install **JDK 17 or newer**.
-2. Download and extract a JavaFX SDK compatible with your operating system and JDK.
-3. Make sure the JavaFX `lib` directory is available on your computer.
-
-## Compile and run
-
-Run these commands from the project root.
-
-### Linux / macOS
-
-Replace `/path/to/javafx-sdk/lib` with the actual path to your JavaFX SDK's `lib` directory.
-
-```bash
-mkdir -p out
-javac --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls -d out $(find src -name "*.java")
-java --module-path /path/to/javafx-sdk/lib --add-modules javafx.controls -cp out hms.Main
-```
-
-### Windows PowerShell
-
-Replace `C:\path\to\javafx-sdk\lib` with your actual JavaFX `lib` directory.
-
-```powershell
-$sources = Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName }
-New-Item -ItemType Directory -Force out
-javac --module-path "C:\path\to\javafx-sdk\lib" --add-modules javafx.controls -d out $sources
-java --module-path "C:\path\to\javafx-sdk\lib" --add-modules javafx.controls -cp out hms.Main
-```
-
-## Data storage
-
-The application uses a local data file named `hospital.dat` in the launch directory. This file is excluded from Git because it contains runtime data rather than source code.
 
 ## Screenshots
 
-Add genuine screenshots of the running application to `docs/screenshots/`, then embed them here. Do not use mock screenshots.
+The following images show the application interface.
 
-```text
-docs/
-└── screenshots/
+![Application screenshot 1](docs/screenshots/Screenshot%20From%202026-12-29%2009-40-30.png)
+
+![Application screenshot 2](docs/screenshots/Screenshot%20From%202026-12-29%2009-41-30.png)
+
+![Application screenshot 3](docs/screenshots/Screenshot%20From%202026-12-29%2009-42-40.png)
+
+![Application screenshot 4](docs/screenshots/Screenshot%20From%202026-12-29%2009-43-52.png)
+
+![Application screenshot 5](docs/screenshots/Screenshot%20From%202026-12-29%2009-46-14.png)
+
+## Requirements
+
+- Linux
+- JDK 17
+- JavaFX 17.0.12 Linux JARs available in the local Maven repository at `~/.m2/repository/org/openjfx/`
+
+The run script expects the JavaFX dependencies to be available locally. It does not download them automatically.
+
+## Running the Application
+
+Open a terminal in the project directory and run:
+
+```bash
+cd HospitalManagementSystem
+chmod +x run.sh
+./run.sh
 ```
+
+The script compiles the Java source files and starts the application.
+
+## Data Storage
+
+The application uses a local data file named `hospital.dat` for runtime data. The file is excluded from Git.
 
 ## Notes
 
-- This repository documents the supplied project structure and setup approach.
-- If your JavaFX SDK version or JDK differs, adjust the paths and compatibility settings accordingly.
+The supplied run script is configured for Linux and JavaFX 17.0.12. Other operating systems or JavaFX versions may require changes to the script.
