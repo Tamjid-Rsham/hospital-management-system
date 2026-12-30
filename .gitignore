@@ -1,0 +1,17 @@
+# IDE and operating-system files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Build output
+build/
+dist/
+out/
+*.o
+*.exe
+
+# Runtime data
+hospital.dat
+*.log

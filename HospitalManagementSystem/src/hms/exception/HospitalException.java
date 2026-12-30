@@ -1,0 +1,14 @@
+package hms.exception;
+
+/** Checked exception for all business-rule and storage errors in the system. */
+public class HospitalException extends Exception {
+    private static final long serialVersionUID = 1L;
+
+    public HospitalException(String message) {
+        super(message);
+    }
+
+    public HospitalException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}
